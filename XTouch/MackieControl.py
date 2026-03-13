@@ -201,6 +201,14 @@ class MackieControl(object):
                 "sync",
                 {False: "man", True: "auto"},
             ),
+            "NUM_FADERS": (
+                NUM_CHANNEL_STRIPS,
+                lambda v: max(1, min(int(v), NUM_CHANNEL_STRIPS)),
+                "Number of physical faders on this controller (1 for X-Touch One, 8 for full X-Touch)",
+                str,
+                "fader",
+                (1, NUM_CHANNEL_STRIPS),
+            ),
             "DOUBLE_TAP_THRESHOLD": (
                 0.2,
                 lambda v: float(v) if v else 0.2,

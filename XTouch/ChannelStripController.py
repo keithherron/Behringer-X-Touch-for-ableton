@@ -355,11 +355,11 @@ class ChannelStripController(MackieControlComponent):
 
     def __maybe_rebank(self, index, num_tracks):
         offset = self.__strip_offset()
-        bank_size = len(self.__channel_strips)
+        num_faders = self.main_script().num_faders  # physical faders (may be less than NUM_CHANNEL_STRIPS)
 
-        if index < offset or index >= offset + bank_size:
-            new_offset = (index // bank_size) * bank_size
-            new_offset = min(new_offset, max(0, num_tracks - bank_size))
+        if index < offset or index >= offset + num_faders:
+            new_offset = (index // num_faders) * num_faders
+            new_offset = min(new_offset, max(0, num_tracks - num_faders))
             self.__set_channel_offset(new_offset, sync_banks=False)
 
     def __check_bank_combinations(self, switch_id, value):
